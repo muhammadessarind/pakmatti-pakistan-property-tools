@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pakistan Property Area Unit Converter (Marla, Kanal, Gazz, Sq. Ft.) | PakMatti</title>
+  <meta name="description" content="Free Pakistan real estate area unit converter for Marla (225 &amp; 272.25 sq. ft.), Kanal, Square Yards (Gazz), Square Feet, Square Meters, and Acres. Powered by PakMatti." />
+  <link rel="icon" type="image/png" href="assets/pakmatti-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Pakistan Property Area Unit Converter",
+    "description": "Free online area unit calculator for Marla, Kanal, Gazz (Sq. Yards), Square Feet, Square Meters, and Acres across Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "publisher": {
+      "@type": "Organization",
+      "name": "PakMatti",
+      "url": "https://www.pakmatti.com/",
+      "logo": "https://muhammadessarind.github.io/pakmatti-pakistan-property-tools/assets/pakmatti-logo.png",
+      "email": "admin@pakmatti.com",
+      "telephone": "+923178611123",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rao and Israr Heights, A402, Gulistan-E-Johar, Block 13",
+        "addressLocality": "Karachi",
+        "addressRegion": "Sindh",
+        "addressCountry": "PK"
+      }
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --brand: #059669;
+      --brand-dark: #047857;
+      --brand-hover: #065f46;
+      --brand-tint: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--brand-dark); }
+    a:hover { color: var(--brand-hover); }
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 2px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    nav a {
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    nav a:hover { background: var(--brand-tint); }
+    main { padding: 28px 0 48px; }
+    .hero {
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="number"]:focus, select:focus {
+      outline: 2px solid var(--brand);
+      outline-offset: 1px;
+    }
+    .toggle-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary {
+      background: var(--brand-dark);
+      color: #fff;
+      border-color: var(--brand-dark);
+    }
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      color: #fff;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .presets span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .result-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .result-box.active {
+      background: var(--brand-tint);
+      border-color: var(--brand);
+    }
+    .result-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .result-val {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .table-wrap { overflow-x: auto; }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .cta-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--bg);
+      text-decoration: none;
+      display: block;
+    }
+    .cta-card strong {
+      display: block;
+      font-size: 15px;
+      color: var(--brand-dark);
+      margin-bottom: 4px;
+    }
+    .cta-card span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      padding: 20px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="https://www.pakmatti.com/" target="_blank" rel="noopener">
+        <img src="assets/pakmatti-logo.png" alt="PakMatti Logo" />
+        <span>PakMatti Property Tools</span>
+      </a>
+      <nav aria-label="PakMatti Links">
+        <a href="https://www.pakmatti.com/" target="_blank" rel="noopener">Home</a>
+        <a href="https://www.pakmatti.com/properties" target="_blank" rel="noopener">Properties</a>
+        <a href="https://www.pakmatti.com/projects" target="_blank" rel="noopener">Projects</a>
+        <a href="https://www.pakmatti.com/agencies" target="_blank" rel="noopener">Agencies</a>
+        <a href="https://www.pakmatti.com/insights" target="_blank" rel="noopener">Area Insights</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Pakistan Property Area Unit Converter</h1>
+      <p>Convert accurately between <strong>Marla</strong>, <strong>Kanal</strong>, <strong>Gazz (Square Yards)</strong>, <strong>Square Feet</strong>, <strong>Square Meters</strong>, and <strong>Acres</strong> using Pakistan's official housing society and revenue board standards — built by <a href="https://www.pakmatti.com/" target="_blank" rel="noopener">PakMatti.com</a>.</p>
+    </section>
+
+    <section class="card" aria-label="Property Area Unit Calculator">
+      <div class="controls">
+        <div>
+          <label for="area-value">Area Value</label>
+          <input id="area-value" type="number" min="0" step="any" value="5" />
+        </div>
+        <div>
+          <label for="area-unit">Input Unit</label>
+          <select id="area-unit">
+            <option value="marla" selected>Marla</option>
+            <option value="kanal">Kanal (20 Marlas)</option>
+            <option value="sqyd">Square Yard / Gazz (Karachi)</option>
+            <option value="sqft">Square Feet (Sq. Ft.)</option>
+            <option value="sqm">Square Meters (Sq. m.)</option>
+            <option value="acre">Acre (43,560 Sq. Ft.)</option>
+          </select>
+        </div>
+        <div>
+          <label>Marla Standard</label>
+          <div class="toggle-group" role="group" aria-label="Marla Standard">
+            <button id="std-225" type="button" class="btn btn-primary">225 Sq. Ft. (DHA / Housing)</button>
+            <button id="std-272" type="button" class="btn">272.25 Sq. Ft. (Revenue)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="presets">
+        <span>Quick Presets:</span>
+        <button type="button" class="btn preset-btn" data-val="3" data-unit="marla">3 Marla</button>
+        <button type="button" class="btn preset-btn" data-val="5" data-unit="marla">5 Marla</button>
+        <button type="button" class="btn preset-btn" data-val="10" data-unit="marla">10 Marla</button>
+        <button type="button" class="btn preset-btn" data-val="1" data-unit="kanal">1 Kanal</button>
+        <button type="button" class="btn preset-btn" data-val="120" data-unit="sqyd">120 Gazz</button>
+        <button type="button" class="btn preset-btn" data-val="240" data-unit="sqyd">240 Gazz</button>
+        <button type="button" class="btn preset-btn" data-val="500" data-unit="sqyd">500 Gazz</button>
+      </div>
+
+      <div id="results-grid" class="results-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0; font-size:20px;">Pakistan City Property Measurement Standards</h2>
+      <p style="color:var(--muted); font-size:14px; margin-bottom:14px;">Different cities and authorities in Pakistan use slightly different plot area conventions. Check the local standard before comparing property prices per unit on <a href="https://www.pakmatti.com/insights" target="_blank" rel="noopener">PakMatti Area Insights</a>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>City / Authority</th>
+              <th>Primary Residential Unit</th>
+              <th>1 Marla Equivalent</th>
+              <th>Common Plot Sizes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Karachi</strong> (DHA, Bahria, KDA)</td>
+              <td>Square Yards (Gazz)</td>
+              <td>225 Sq. Ft. (25 Sq. Yd.)</td>
+              <td>120, 240, 500, 1,000 Gazz</td>
+            </tr>
+            <tr>
+              <td><strong>Lahore</strong> (DHA, Bahria, LDA)</td>
+              <td>Marla &amp; Kanal</td>
+              <td>225 Sq. Ft. (Modern Societies)</td>
+              <td>3, 5, 10 Marla · 1, 2 Kanal</td>
+            </tr>
+            <tr>
+              <td><strong>Islamabad &amp; Rawalpindi</strong> (CDA, DHA)</td>
+              <td>Marla &amp; Kanal</td>
+              <td>225 Sq. Ft. (Private) / 272.25 (Revenue)</td>
+              <td>5, 7, 10 Marla · 1 Kanal</td>
+            </tr>
+            <tr>
+              <td><strong>Faisalabad &amp; Multan</strong></td>
+              <td>Marla &amp; Kanal</td>
+              <td>272.25 Sq. Ft. (Traditional) / 225 (DHA)</td>
+              <td>5, 10 Marla · 1 Kanal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0; font-size:20px;">Explore Real Estate Across Pakistan on PakMatti</h2>
+      <p style="color:var(--muted); font-size:14px;">Browse verified listings, housing developments, and real estate advisors directly on <a href="https://www.pakmatti.com/" target="_blank" rel="noopener">www.pakmatti.com</a>:</p>
+      <div class="cta-grid">
+        <a class="cta-card" href="https://www.pakmatti.com/properties" target="_blank" rel="noopener">
+          <strong>Buy &amp; Rent Properties →</strong>
+          <span>Homes, apartments, plots, and commercial listings across Karachi, Lahore &amp; Islamabad.</span>
+        </a>
+        <a class="cta-card" href="https://www.pakmatti.com/projects" target="_blank" rel="noopener">
+          <strong>New Housing Projects →</strong>
+          <span>Explore approved residential &amp; commercial developments with payment plans.</span>
+        </a>
+        <a class="cta-card" href="https://www.pakmatti.com/agencies" target="_blank" rel="noopener">
+          <strong>Verified Real Estate Agencies →</strong>
+          <span>Connect with trusted property advisors and brokers across Pakistan.</span>
+        </a>
+        <a class="cta-card" href="https://www.pakmatti.com/insights" target="_blank" rel="noopener">
+          <strong>Area Price Insights →</strong>
+          <span>Compare 12-month price-per-marla trends before you buy or invest.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        Powered by <a href="https://www.pakmatti.com/" target="_blank" rel="noopener"><strong>PakMatti.com</strong></a> — Pakistan's Trusted Real Estate Portal · Karachi, Pakistan
+      </div>
+      <div>
+        <a href="mailto:admin@pakmatti.com">admin@pakmatti.com</a> · <a href="tel:03178611123">03178611123</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let marlaSqFt = 225;
+      const SQFT_PER_SQYD = 9;
+      const SQFT_PER_SQM = 10.7639104167;
+      const SQFT_PER_ACRE = 43560;
+
+      const valueEl = document.getElementById('area-value');
+      const unitEl = document.getElementById('area-unit');
+      const std225Btn = document.getElementById('std-225');
+      const std272Btn = document.getElementById('std-272');
+      const resultsEl = document.getElementById('results-grid');
+
+      function factors() {
+        return {
+          marla: marlaSqFt,
+          kanal: marlaSqFt * 20,
+          sqyd: SQFT_PER_SQYD,
+          sqft: 1,
+          sqm: SQFT_PER_SQM,
+          acre: SQFT_PER_ACRE
+        };
+      }
+
+      const UNIT_LABELS = [
+        { key: 'marla', label: 'Marla' },
+        { key: 'kanal', label: 'Kanal' },
+        { key: 'sqyd', label: 'Gazz / Sq. Yards' },
+        { key: 'sqft', label: 'Square Feet' },
+        { key: 'sqm', label: 'Square Meters' },
+        { key: 'acre', label: 'Acres' }
+      ];
+
+      function formatNum(num) {
+        if (!isFinite(num)) return '0';
+        if (Math.abs(num) >= 1000) return num.toLocaleString('en-US', { maximumFractionDigits: 2 });
+        if (Math.abs(num) >= 1) return num.toLocaleString('en-US', { maximumFractionDigits: 3 });
+        return num.toLocaleString('en-US', { maximumFractionDigits: 4 });
+      }
+
+      function calculate() {
+        const raw = parseFloat(valueEl.value);
+        const val = isFinite(raw) && raw >= 0 ? raw : 0;
+        const unit = unitEl.value;
+        const f = factors();
+        const totalSqFt = val * (f[unit] || 1);
+
+        resultsEl.innerHTML = '';
+        UNIT_LABELS.forEach(item => {
+          const converted = totalSqFt / f[item.key];
+          const box = document.createElement('div');
+          box.className = 'result-box' + (item.key === unit ? ' active' : '');
+
+          const lbl = document.createElement('div');
+          lbl.className = 'result-label';
+          lbl.textContent = item.label;
+
+          const out = document.createElement('div');
+          out.className = 'result-val';
+          out.textContent = formatNum(converted);
+
+          box.appendChild(lbl);
+          box.appendChild(out);
+          resultsEl.appendChild(box);
+        });
+      }
+
+      std225Btn.addEventListener('click', () => {
+        marlaSqFt = 225;
+        std225Btn.classList.add('btn-primary');
+        std272Btn.classList.remove('btn-primary');
+        calculate();
+      });
+
+      std272Btn.addEventListener('click', () => {
+        marlaSqFt = 272.25;
+        std272Btn.classList.add('btn-primary');
+        std225Btn.classList.remove('btn-primary');
+        calculate();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          valueEl.value = btn.getAttribute('data-val');
+          unitEl.value = btn.getAttribute('data-unit');
+          calculate();
+        });
+      });
+
+      valueEl.addEventListener('input', calculate);
+      unitEl.addEventListener('change', calculate);
+      calculate();
+    })();
+  </script>
+</body>
+</html>
